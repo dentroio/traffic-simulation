@@ -1,0 +1,96 @@
+{
+    "lab_name": "Clarion Test Lab",
+    "version": "1.0",
+    "servers": [
+        {
+            "role": "IoT Backend (Main)",
+            "ip": "192.168.31.2",
+            "hostname": "iotdev.netlab.net",
+            "services": [
+                "IoT Mock",
+                "MQTT"
+            ]
+        },
+        {
+            "role": "Web Services",
+            "ip": "192.168.30.2",
+            "hostname": "thehub.netlab.net",
+            "services": [
+                "Corporate Portal",
+                "Ad Server"
+            ]
+        },
+        {
+            "role": "Public DMZ",
+            "ip": "192.168.40.2",
+            "hostname": "www.netlab.net",
+            "services": [
+                "Public Web"
+            ]
+        }
+    ],
+    "controllers": [
+        {
+            "role": "Orchestrator",
+            "ip": "192.168.20.95",
+            "hostname": "pi-rebuild-3",
+            "user": "admin",
+            "notes": "Runs Web UI & Scheduler"
+        },
+        {
+            "role": "Validator",
+            "ip": "192.168.1.11",
+            "hostname": "pi-rebuild-4",
+            "notes": "Scores performance"
+        }
+    ],
+    "runners": [
+        {
+            "role": "Sales",
+            "ip": "192.168.1.187",
+            "hostname": "pi-runner-1"
+        },
+        {
+            "role": "Finance",
+            "ip": "192.168.1.193",
+            "hostname": "pi-runner-2"
+        },
+        {
+            "role": "Engineering",
+            "ip": "192.168.1.188",
+            "hostname": "pi-runner-3"
+        },
+        {
+            "role": "IT",
+            "ip": "192.168.1.189",
+            "hostname": "pi-runner-4"
+        },
+        {
+            "role": "IoT (Wireless)",
+            "ip": "192.168.20.91",
+            "hostname": "pi-runner-5"
+        },
+        {
+            "role": "IoT (Wireless)",
+            "ip": "192.168.20.90",
+            "hostname": "pi-runner-6"
+        },
+        {
+            "role": "Extra Load",
+            "ip": "192.168.1.190",
+            "hostname": "pi-rebuild-2"
+        }
+    ],
+    "special_nodes": [
+        {
+            "role": "IoT Backend (Backup)",
+            "ip": "192.168.31.3",
+            "hostname": "pi-rebuild-1"
+        },
+        {
+            "role": "Fault Injector",
+            "ip": "192.168.1.12",
+            "hostname": "pi-rebuild-5"
+        }
+    ]
+}

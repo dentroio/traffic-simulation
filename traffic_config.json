@@ -1,0 +1,55 @@
+{
+    "targets": {
+        "dmz": [
+            "http://www.netlab.net"
+        ],
+        "prod": [
+            "http://thehub.netlab.net",
+            "http://finance.netlab.net",
+            "http://engineering.netlab.net",
+            "http://code.netlab.net",
+            "http://mab.netlab.net",
+            "http://192.168.30.2:8090"
+        ],
+        "iot": [
+            "http://iot.netlab.net/telemetry"
+        ],
+        "dev": [
+            "http://iotdev.netlab.net/api/v1/status",
+            "http://iotdev.netlab.net:8080/api/experimental",
+            "http://iotdev.netlab.net:8081/legacy",
+            "http://iotdev.netlab.net:8082/future"
+        ]
+    },
+    "personas": {
+        "office": {
+            "target_groups": [
+                "prod",
+                "dmz"
+            ],
+            "method": "GET",
+            "min_sleep": 2,
+            "max_sleep": 15
+        },
+        "dev": {
+            "target_groups": [
+                "prod",
+                "dev"
+            ],
+            "specific_targets": [
+                "http://code.netlab.net"
+            ],
+            "method": "GET",
+            "min_sleep": 5,
+            "max_sleep": 60
+        },
+        "iot": {
+            "target_groups": [
+                "iot"
+            ],
+            "method": "POST",
+            "min_sleep": 30,
+            "max_sleep": 300
+        }
+    }
+}

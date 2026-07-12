@@ -1,0 +1,298 @@
+[
+  {
+    "username": "alice.johnson",
+    "display_name": "Alice Johnson",
+    "device_name": "ajohnson-wst",
+    "department": "Sales",
+    "description": "Senior Sales Representative",
+    "password": "C!sco#123",
+    "mac": "18:03:73:6a:22:86",
+    "ssid": "netlab_employee",
+    "os": "Windows",
+    "manufacturer": "Dell"
+  },
+  {
+    "username": "henry.brown",
+    "display_name": "Henry Brown",
+    "device_name": "hbrown-wst",
+    "department": "Engineering",
+    "description": "QA Engineer",
+    "password": "C!sco#123",
+    "mac": "54:EE:75:fc:fd:f0",
+    "ssid": "netlab_employee",
+    "os": "Windows",
+    "manufacturer": "Lenovo"
+  },
+  {
+    "username": "tina.clark",
+    "display_name": "Tina Clark",
+    "device_name": "tclark-wst",
+    "department": "Sales",
+    "description": "Sales Representative",
+    "password": "C!sco#123",
+    "mac": "A4:5E:60:65:84:55",
+    "ssid": "netlab_employee",
+    "os": "Mac",
+    "manufacturer": "Apple"
+  },
+  {
+    "username": "victor.wilson",
+    "display_name": "Victor Wilson",
+    "device_name": "vwilson-wst",
+    "department": "IT",
+    "description": "IT Manager",
+    "password": "C!sco#123",
+    "mac": "7C:1E:52:1d:37:6d",
+    "ssid": "netlab_employee",
+    "os": "Windows",
+    "manufacturer": "Microsoft Surface"
+  },
+  {
+    "username": "charlie.williams",
+    "display_name": "Charlie Williams",
+    "device_name": "cwilliams-wst",
+    "department": "IT",
+    "description": "IT Support Specialist",
+    "password": "C!sco#123",
+    "mac": "00:1B:63:74:12:f0",
+    "ssid": "netlab_employee",
+    "os": "Mac",
+    "manufacturer": "Apple"
+  },
+  {
+    "username": "frank.thompson",
+    "display_name": "Frank Thompson",
+    "device_name": "fthompson-wst",
+    "department": "Sales",
+    "description": "Senior Sales Representative",
+    "password": "C!sco#123",
+    "mac": "70:5A:0F:5b:78:4a",
+    "ssid": "netlab_employee",
+    "os": "Windows",
+    "manufacturer": "HP"
+  },
+  {
+    "username": "henry.martin",
+    "display_name": "Henry Martin",
+    "device_name": "hmartin-wst",
+    "department": "IT",
+    "description": "Cloud Engineer",
+    "password": "C!sco#123",
+    "mac": "2C:56:DC:fc:54:26",
+    "ssid": "netlab_employee",
+    "os": "Linux",
+    "manufacturer": "Asus"
+  },
+  {
+    "username": "bob.robinson",
+    "display_name": "Bob Robinson",
+    "device_name": "brobinson-wst",
+    "department": "IT",
+    "description": "Security Engineer",
+    "password": "C!sco#123",
+    "mac": "D8:9E:F3:31:d7:23",
+    "ssid": "netlab_employee",
+    "os": "Windows",
+    "manufacturer": "HP"
+  },
+  {
+    "username": "charlie.walker",
+    "display_name": "Charlie Walker",
+    "device_name": "cwalker-wst",
+    "department": "Sales",
+    "description": "Sales Manager",
+    "password": "C!sco#123",
+    "mac": "E4:54:E8:45:4a:30",
+    "ssid": "netlab_employee",
+    "os": "Windows",
+    "manufacturer": "Lenovo"
+  },
+  {
+    "username": "jane.robinson",
+    "display_name": "Jane Robinson",
+    "device_name": "jrobinson-wst",
+    "department": "Finance",
+    "description": "Financial Analyst",
+    "password": "C!sco#123",
+    "mac": "98:5F:D3:26:cf:2c",
+    "ssid": "netlab_employee",
+    "os": "Windows",
+    "manufacturer": "Microsoft Surface"
+  },
+  {
+    "username": "frank.moore",
+    "display_name": "Frank Moore",
+    "device_name": "fmoore-wst",
+    "department": "IT",
+    "description": "IT Operations",
+    "password": "C!sco#123",
+    "mac": "F0:18:98:e4:0c:9e",
+    "ssid": "netlab_employee",
+    "os": "Mac",
+    "manufacturer": "Apple"
+  },
+  {
+    "username": "steve.jackson",
+    "display_name": "Steve Jackson",
+    "device_name": "sjackson-wst",
+    "department": "Engineering",
+    "description": "Software Engineer",
+    "password": "C!sco#123",
+    "mac": "00:14:22:28:6c:91",
+    "ssid": "netlab_employee",
+    "os": "Linux",
+    "manufacturer": "Dell"
+  },
+  {
+    "username": "bob.williams",
+    "display_name": "Bob Williams",
+    "device_name": "bwilliams-wst",
+    "department": "Finance",
+    "description": "Finance Analyst",
+    "password": "C!sco#123",
+    "mac": "C8:5B:76:de:51:d0",
+    "ssid": "netlab_employee",
+    "os": "Windows",
+    "manufacturer": "Lenovo"
+  },
+  {
+    "username": "diana.jackson",
+    "display_name": "Diana Jackson",
+    "device_name": "djackson-wst",
+    "department": "Sales",
+    "description": "Sales Representative",
+    "password": "C!sco#123",
+    "mac": "D4:AE:52:a1:d4:08",
+    "ssid": "netlab_employee",
+    "os": "Windows",
+    "manufacturer": "Dell"
+  },
+  {
+    "username": "larry.lewis",
+    "display_name": "Larry Lewis",
+    "device_name": "llewis-wst",
+    "department": "Engineering",
+    "description": "DevOps Engineer",
+    "password": "C!sco#123",
+    "mac": "AC:87:A3:f1:04:57",
+    "ssid": "netlab_employee",
+    "os": "Mac",
+    "manufacturer": "Apple"
+  },
+  {
+    "auth": "mab",
+    "persona": "Badge Reader",
+    "device_name": "badge-reader-01",
+    "department": "IoT",
+    "description": "IoT Badge Reader MAB",
+    "ssid": "netlab_iot",
+    "mac": "00:04:5A:aa:11:01",
+    "urls": [
+      "http://customer.example.com/badge/events"
+    ]
+  },
+  {
+    "auth": "mab",
+    "persona": "Camera",
+    "device_name": "camera-lobby-01",
+    "department": "IoT",
+    "description": "IoT Camera MAB",
+    "ssid": "netlab_iot",
+    "mac": "54:C4:15:aa:11:02",
+    "urls": [
+      "http://customer.example.com/camera/stream"
+    ]
+  },
+  {
+    "auth": "mab",
+    "persona": "Printer",
+    "device_name": "printer-floor2-01",
+    "department": "IoT",
+    "description": "IoT Printer MAB",
+    "ssid": "netlab_iot",
+    "mac": "00:30:6E:aa:11:03",
+    "customer_url": "http://customer.example.com/printer/status"
+  },
+  {
+    "auth": "mab",
+    "persona": "Environmental Sensor",
+    "device_name": "env-sensor-building-a",
+    "department": "IoT",
+    "description": "IoT Environmental Sensor MAB",
+    "ssid": "netlab_iot",
+    "mac": "00:1E:58:aa:11:04",
+    "urls": [
+      "http://customer.example.com/telemetry"
+    ]
+  },
+  {
+    "auth": "mab",
+    "persona": "HVAC Controller",
+    "device_name": "hvac-zone-1",
+    "department": "IoT",
+    "description": "IoT HVAC Controller MAB",
+    "ssid": "netlab_iot",
+    "mac": "00:26:55:aa:11:05",
+    "urls": [
+      "http://customer.example.com/hvac/status"
+    ]
+  },
+  {
+    "auth": "mab",
+    "persona": "Door Lock",
+    "device_name": "door-lock-east-01",
+    "department": "IoT",
+    "description": "IoT Door Lock MAB",
+    "ssid": "netlab_iot",
+    "mac": "00:0D:67:aa:11:06",
+    "urls": [
+      "http://customer.example.com/lock/events"
+    ]
+  },
+  {
+    "auth": "mab",
+    "persona": "Display",
+    "device_name": "display-signage-01",
+    "department": "IoT",
+    "description": "IoT Digital Display MAB",
+    "ssid": "netlab_iot",
+    "mac": "00:12:47:aa:11:07",
+    "customer_url": "http://customer.example.com/display/feed"
+  },
+  {
+    "auth": "mab",
+    "persona": "VoIP Phone",
+    "device_name": "voip-phone-desk-01",
+    "department": "IoT",
+    "description": "IoT VoIP Phone MAB",
+    "ssid": "netlab_iot",
+    "mac": "00:1E:7A:aa:11:08",
+    "urls": [
+      "http://customer.example.com/voip/register"
+    ]
+  },
+  {
+    "auth": "mab",
+    "persona": "Robot",
+    "device_name": "robot-agv-01",
+    "department": "IoT",
+    "description": "IoT Robot/AGV MAB",
+    "ssid": "netlab_iot",
+    "mac": "00:1E:67:aa:11:09",
+    "urls": [
+      "http://customer.example.com/robot/telemetry"
+    ]
+  },
+  {
+    "auth": "mab",
+    "persona": "Medical Device",
+    "device_name": "medical-pump-01",
+    "department": "IoT",
+    "description": "IoT Medical Device MAB",
+    "ssid": "netlab_iot",
+    "mac": "00:50:7F:aa:11:0a",
+    "urls": [
+      "http://customer.example.com/medical/vitals"
+    ]
+  }
+]

@@ -1,0 +1,68 @@
+# Clarion Security Gateway - Nginx Configuration
+# Protects: code.netlab.net, Engineering.netlab.net, thehub.netlab.net,
+#           finance.netlab.net, cmdb.netlab.net, mab.netlab.net
+# Requirements: sudo certbot or shared certs in /etc/nginx/ssl/clarion.*
+
+# --- THE HUB (Central Security Gateway) ---
+server {
+    listen 80;
+    server_name thehub.netlab.net;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name thehub.netlab.net;
+
+    ssl_certificate /etc/nginx/ssl/clarion.crt;
+    ssl_certificate_key /etc/nginx/ssl/clarion.key;
+
+    location / {
+        proxy_pass http://127.0.0.1:5100;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+
+# --- TEMPLATE FOR PROTECTED SITES ---
+# (Apply to code.netlab.net, Engineering.netlab.net, finance.netlab.net,
+#  cmdb.netlab.net, mab.netlab.net)
+
+# Example for code.netlab.net:
+server {
+    listen 80;
+    server_name code.netlab.net;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name code.netlab.net;
+
+    ssl_certificate /etc/nginx/ssl/clarion.crt;
+    ssl_certificate_key /etc/nginx/ssl/clarion.key;
+
+    # The Magic: Auth Request
+    auth_request /auth-verify;
+
+    location = /auth-verify {
+        internal;
+        proxy_pass http://127.0.0.1:5100/verify;
+        proxy_pass_request_body off;
+        proxy_set_header Content-Length "";
+        proxy_set_header X-Original-URI $request_uri;
+    }
+
+    # Redirect to Central Login on failure
+    error_page 401 = @error401;
+    location @error401 {
+        return 302 https://thehub.netlab.net/login?next=https://$host$request_uri;
+    }
+
+    location / {
+        root /var/www/code.netlab.net/html;
+        index index.html;
+    }
+}

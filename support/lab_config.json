@@ -1,0 +1,12 @@
+{
+    "network": {
+        "ssid": "ClarionLab",
+        "interface": "wlan0",
+        "dhcp_hostname": "clarion-pi"
+    },
+    "simulation": {
+        "session_duration_seconds": 300,
+        "cooldown_seconds": 30,
+        "random_mac_enabled": true
+    }
+}

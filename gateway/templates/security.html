@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Security Settings</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #5db7d3;
+            --bg: #090e14;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text: #ffffff;
+            --btn-bg: rgba(93, 183, 211, 0.2);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-weight: 300;
+            margin-bottom: 40px;
+        }
+
+        .section {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+        }
+
+        .form-row {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 12px 24px;
+            background: var(--primary);
+            border: none;
+            border-radius: 8px;
+            color: #000;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--primary);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="{{ url_for('dashboard') }}" class="back-link">← Back to Hub</a>
+        <h1>Global Security Control</h1>
+
+        <form method="POST">
+            <div class="section">
+                <h2>Cisco Duo SSO (Central Hub)</h2>
+                <div class="toggle-row">
+                    <input type="checkbox" name="sso_enabled" id="sso_enabled" {% if sso.enabled %}checked{% endif %}>
+                    <label for="sso_enabled">Enable Duo SSO Globally for netlab.net</label>
+                </div>
+                
+                <div class="form-row">
+                    <label>Discovery URL (OIDC Issuer)</label>
+                    <input type="text" name="sso_issuer" value="{{ sso.issuer or '' }}" placeholder="https://oidc-domain.com">
+                </div>
+                <div class="form-row">
+                    <label>Client ID</label>
+                    <input type="text" name="sso_client_id" value="{{ sso.client_id or '' }}">
+                </div>
+                <div class="form-row">
+                    <label>Client Secret</label>
+                    <input type="password" name="sso_client_secret" value="{{ sso.client_secret or '' }}">
+                </div>
+                <div class="form-row">
+                    <label>Redirect URI</label>
+                    <input type="text" name="sso_redirect_uri" value="{{ sso.redirect_uri or 'https://thehub.netlab.net/auth/callback' }}">
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Cisco Duo MFA (Web SDK)</h2>
+                <div class="toggle-row">
+                    <input type="checkbox" name="mfa_enabled" id="mfa_enabled" {% if mfa.enabled %}checked{% endif %}>
+                    <label for="mfa_enabled">Force Duo MFA for all internal sites</label>
+                </div>
+                
+                <div class="form-row">
+                    <label>Client ID</label>
+                    <input type="text" name="mfa_client_id" value="{{ mfa.client_id or '' }}">
+                </div>
+                <div class="form-row">
+                    <label>Client Secret</label>
+                    <input type="password" name="mfa_client_secret" value="{{ mfa.client_secret or '' }}">
+                </div>
+                <div class="form-row">
+                    <label>API Hostname</label>
+                    <input type="text" name="mfa_api_hostname" value="{{ mfa.api_hostname or '' }}" placeholder="api-xxxx.duosecurity.com">
+                </div>
+                <div class="form-row">
+                    <label>Redirect URI</label>
+                    <input type="text" name="mfa_redirect_uri" value="{{ mfa.redirect_uri or 'https://thehub.netlab.net/auth/duo-mfa-callback' }}">
+                </div>
+            </div>
+
+            <button type="submit">Deploy Security Policy</button>
+        </form>
+    </div>
+</body>
+</html>

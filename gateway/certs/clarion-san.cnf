@@ -1,0 +1,28 @@
+[req]
+distinguished_name = req_distinguished_name
+req_extensions = v3_req
+prompt = no
+
+[req_distinguished_name]
+C = US
+ST = North Carolina
+L = Raleigh
+O = Netlab Engineering
+OU = Clarion Security
+CN = netlab.net
+
+[v3_req]
+keyUsage = digitalSignature, keyEncipherment
+extendedKeyUsage = serverAuth
+subjectAltName = @alt_names
+
+[alt_names]
+DNS.1 = netlab.net
+DNS.2 = *.netlab.net
+DNS.3 = mab.netlab.net
+DNS.4 = code.netlab.net
+DNS.5 = Engineering.netlab.net
+DNS.6 = thehub.netlab.net
+DNS.7 = finance.netlab.net
+DNS.8 = cmdb.netlab.net
+DNS.9 = iot.netlab.net

@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+"""
+Clarion Lab Traffic Generator
+
+Simulates realistic network traffic from Clients (Pis/Windows) to Servers.
+Supports different "Personas" to generate varied traffic patterns.
+"""
+
+import argparse
+import time
+import random
+import logging
+import socket
+from urllib.parse import urlparse
+import requests
+import json
+import sys
+import os
+from concurrent.futures import ThreadPoolExecutor
+from typing import List, Dict
+
+# Setup logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - [%(threadName)s] - %(message)s',
+    handlers=[
+        logging.StreamHandler(sys.stdout),
+        logging.FileHandler("traffic_gen.log")
+    ]
+)
+logger = logging.getLogger("TrafficGen")
+
+# Load Configuration
+def load_traffic_config(path: str) -> Dict:
+    try:
+        with open(path, 'r') as f:
+            return json.load(f)
+    except FileNotFoundError:
+        logger.error(f"Config file not found: {path}")
+        return {}
+    except json.JSONDecodeError as e:
+        logger.error(f"Invalid JSON in config file: {e}")
+        return {}
+
+def resolve_targets(persona_config: Dict, all_targets: Dict) -> List[str]:
+    """Resolve target groups and specific targets into a single list."""
+    resolved = []
+    
+    # Add groups
+    for group in persona_config.get("target_groups", []):
+        if group in all_targets:
+            resolved.extend(all_targets[group])
+        else:
+            logger.warning(f"Unknown target group: {group}")
+            
+    # Add specific targets
+    resolved.extend(persona_config.get("specific_targets", []))
+    
+    return list(set(resolved)) # Dedupe
+
+def persona_to_user_agent(persona: str) -> str:
+    """Build a User-Agent string for ISE profiling from an IoT persona name (e.g. Badge Reader -> ClarionLab-BadgeReader/1.0)."""
+    if not persona or not str(persona).strip():
+        return "ClarionLab/1.0"
+    # Remove spaces so ISE can match: "Badge Reader" -> "BadgeReader"
+    clean = "".join(str(persona).strip().split())
+    return f"ClarionLab-{clean}/1.0"
+
+
+class TrafficPersona:
+    """A traffic persona that generates HTTP requests to targets."""
+    
+    def __init__(self, name: str, config: Dict, history_queue=None):
+        self.name = name
+        raw = config.get("targets", [])
+        self.targets = [t.strip() for t in raw if t and str(t).strip()]
+        self.policy_test_cases = [c for c in (config.get("policy_test_cases") or []) if isinstance(c, dict)]
+        self.method = config.get("method", "GET")
+        self.min_sleep = config.get("min_sleep", 5)
+        self.max_sleep = config.get("max_sleep", 30)
+        self.user_agent = config.get("user_agent")
+        self.history_queue = history_queue  # Optional deque/list to store request history
+        self.running = True
+        self._target_index = 0  # Round-robin across all targets
+        
+    def run(self):
+        """Main loop for generating traffic."""
+        target_count = len(self.policy_test_cases) if self.policy_test_cases else len(self.targets)
+        logger.info(f"[{self.name}] Starting traffic generation to {target_count} targets")
+        headers = {"User-Agent": self.user_agent} if self.user_agent else {}
+        
+        while self.running:
+            if not self.targets and not self.policy_test_cases:
+                logger.warning(f"[{self.name}] No targets configured!")
+                break
+            case = None
+            if self.policy_test_cases:
+                case = self.policy_test_cases[self._target_index % len(self.policy_test_cases)]
+                target = str(case.get("target_url") or "").strip()
+                method = str(case.get("method") or self.method or "GET").upper()
+                expected_action = str(case.get("expected_action") or "").strip().lower()
+                case_id = str(case.get("case_id") or "")
+            else:
+                # Round-robin: hit each Sales-assigned (or persona) site in turn
+                target = self.targets[self._target_index % len(self.targets)]
+                method = str(self.method or "GET").upper()
+                expected_action = ""
+                case_id = ""
+            self._target_index += 1
+            start_time = time.time()
+            status_code = 0
+            observed_action = "unknown"
+            test_result = "inconclusive"
+            
+            try:
+                parsed = urlparse(target)
+                scheme = (parsed.scheme or "").lower()
+
+                if scheme == "tcp":
+                    host = parsed.hostname
+                    port = parsed.port
+                    if not host or not port:
+                        raise ValueError(f"Invalid TCP target: {target}")
+                    with socket.create_connection((host, port), timeout=5):
+                        pass
+                    status_code = 200
+                    observed_action = "allow"
+                    logger.info(f"[{self.name}] TCP {host}:{port} -> connected")
+                # Make request based on method (User-Agent helps ISE profile device type)
+                elif method == "GET":
+                    response = requests.get(target, timeout=10, headers=headers)
+                    status_code = response.status_code
+                    observed_action = "allow"
+                    logger.info(f"[{self.name}] GET {target} -> {status_code}")
+                elif method == "POST":
+                    # Simple POST with minimal data
+                    response = requests.post(target, json={"timestamp": time.time()}, timeout=10, headers=headers)
+                    status_code = response.status_code
+                    observed_action = "allow"
+                    logger.info(f"[{self.name}] POST {target} -> {status_code}")
+                else:
+                    logger.warning(f"[{self.name}] Unknown method: {method}")
+            
+            except (requests.exceptions.RequestException, OSError, ValueError) as e:
+                logger.warning(f"[{self.name}] Request failed to {target}: {e}")
+                status_code = -1 # Error
+                observed_action = "deny"
+
+            if expected_action in ("allow", "deny"):
+                test_result = "pass" if observed_action == expected_action else "fail"
+                
+            # Log to history if available
+            if self.history_queue is not None:
+                duration = time.time() - start_time
+                self.history_queue.append({
+                    "timestamp": time.time(),
+                    "target": target,
+                    "method": method,
+                    "status": status_code,
+                    "latency": round(duration, 3),
+                    "case_id": case_id,
+                    "expected_action": expected_action,
+                    "observed_action": observed_action,
+                    "test_result": test_result,
+                })
+            
+            # Sleep for random duration
+            sleep_time = random.uniform(self.min_sleep, self.max_sleep)
+            # Check running flag periodically during sleep
+            for _ in range(int(sleep_time)):
+                if not self.running:
+                    break
+                time.sleep(1)
+            
+        logger.info(f"[{self.name}] Stopped traffic generation")
+
+def main():
+    parser = argparse.ArgumentParser(description="Clarion Lab Traffic Generator")
+    parser.add_argument("--mode", default="random", help="Simulation mode (office, dev, iot)")
+    parser.add_argument("--threads", type=int, default=1, help="Number of concurrent threads")
+    parser.add_argument("--config", default="traffic_config.json", help="Path to traffic config file")
+    args = parser.parse_args()
+
+    # Load Config
+    config_path = args.config
+    if not os.path.isabs(config_path):
+        config_path = os.path.join(os.path.dirname(__file__), config_path)
+        
+    full_config = load_traffic_config(config_path)
+    if not full_config:
+        sys.exit(1)
+        
+    personas_def = full_config.get("personas", {})
+    all_targets = full_config.get("targets", {})
+
+    # Select Mode
+    mode = args.mode
+    if mode == "random" or mode not in personas_def:
+        if mode != "random":
+             logger.warning(f"Mode '{mode}' not found in config. Picking random.")
+        mode = random.choice(list(personas_def.keys()))
+
+    logger.info(f"Starting Traffic Generator Mode: {mode}")
+    
+    # Prepare Persona Config object
+    p_def = personas_def[mode]
+    
+    # Hydrate targets list for the persona object
+    final_targets = resolve_targets(p_def, all_targets)
+    
+    persona_config = {
+        "targets": final_targets,
+        "method": p_def.get("method", "GET"),
+        "min_sleep": p_def.get("min_sleep", 5),
+        "max_sleep": p_def.get("max_sleep", 30)
+    }
+    
+    with ThreadPoolExecutor(max_workers=args.threads) as executor:
+        for i in range(args.threads):
+            persona = TrafficPersona(f"{mode.capitalize()}-{i+1}", persona_config)
+            executor.submit(persona.run)
+
+if __name__ == "__main__":
+    main()

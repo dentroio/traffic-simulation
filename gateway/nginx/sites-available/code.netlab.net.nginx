@@ -1,0 +1,18 @@
+server {
+    listen 80;
+    server_name code.netlab.net;
+    location / {
+        root /var/www/code.netlab.net/html;
+        index index.html;
+    }
+}
+server {
+    listen 443 ssl;
+    server_name code.netlab.net;
+    ssl_certificate /etc/nginx/ssl/clarion.crt;
+    ssl_certificate_key /etc/nginx/ssl/clarion.key;
+    location / {
+        root /var/www/code.netlab.net/html;
+        index index.html;
+    }
+}
